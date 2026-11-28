@@ -23,8 +23,53 @@
 @media(max-width:920px){.layout{display:block;padding:18px 15px 50px}.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;padding:11px;margin-bottom:20px}.sidebar h3,.scorebar,.side-note{grid-column:1/-1}.sidebar a{font-size:.81rem;padding:8px}.reading-wrap{grid-template-columns:1fr}.glossary-panel{position:static}.hero-inner{grid-template-columns:1fr .65fr}.section{padding:22px 18px}.match-board{column-gap:40px}.match-board.triple{column-gap:13px}.connectors{opacity:.75}}
 @media(max-width:600px){.hero-inner{padding:28px 18px 25px;grid-template-columns:1fr}.hero h1{font-size:3.5rem}.hero-art{min-height:155px}.hero-art .sun{width:115px;height:115px}.hero p{font-size:.93rem}.meta{gap:6px}.section{padding:20px 13px}.section-head{gap:8px}.tag{font-size:.9rem}.match-board{padding:10px;column-gap:10px}.match-board.triple{column-gap:5px}.cardoption{font-size:.76rem;min-height:65px;padding:6px;line-height:1.2}.cardoption.small{font-size:.77rem;padding:6px;min-height:60px}.match-col h4{font-size:.62rem}.cardoption em{font-size:.54rem;padding:2px 3px}.connectors{display:none}.reading-article{padding:17px;font-size:.97rem;line-height:1.65}.quiz{padding:12px}.final-grid{grid-template-columns:repeat(2,1fr)}.sidebar{grid-template-columns:1fr 1fr}}
 @media print{.sidebar,.tasktoolbar,.hero-art,.glossary-panel,.footer{display:none!important}.layout{display:block}.section{box-shadow:none;break-inside:avoid;margin:10px 0}body{background:white}.hero{min-height:auto}.hero-inner{min-height:auto}.reading-wrap{display:block}.final{color:#111;background:#fff}}
+
+/* GTA-inspired feedback: a local WASTED marker on every incorrect answer */
+.match-board .cardoption[data-col="left"].wrong::after,
+.match-board .cardoption[data-col="noun"].wrong::after{
+ content:"WASTED";flex:none;font-family:Impact,"Arial Black",sans-serif;
+ font-size:.72rem;line-height:1;letter-spacing:.07em;color:#c11631;
+ background:#ffe1e6;border:1px solid #f7aab6;padding:5px 6px;
+ border-radius:4px;transform:rotate(-3deg)
+}
+.fill-row.wrong::before,.quiz.wrong::before{
+ content:"WASTED";display:inline-block;margin:0 0 8px;
+ padding:3px 10px;background:#401122;color:#fff;
+ border-left:4px solid #ec3854;border-radius:3px;
+ font:900 1.03rem/1.2 Impact,"Arial Black",sans-serif;letter-spacing:.13em
+}
+.wasted-overlay{
+ position:fixed;inset:0;z-index:9999;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;background:rgba(6,7,12,.77);color:#f1f1f1;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .16s ease,visibility .16s ease
+}
+.wasted-overlay.active{opacity:1;visibility:visible}
+.wasted-overlay .wasted-title{
+ font-family:Impact,"Arial Black",sans-serif;font-weight:900;
+ font-size:clamp(4rem,15vw,11rem);letter-spacing:.07em;
+ line-height:1;text-shadow:0 6px 0 #121216,0 0 25px #0009;
+ transform:scale(.9);transition:transform .18s ease
+}
+.wasted-overlay.active .wasted-title{transform:scale(1)}
+.wasted-overlay .wasted-subtitle{
+ text-align:center;font-size:clamp(.85rem,2.4vw,1.22rem);
+ text-transform:uppercase;letter-spacing:.12em;font-weight:800;
+ color:#ffabb5;padding:0 20px
+}
+@media(max-width:600px){
+ .match-board .cardoption[data-col="left"].wrong::after,
+ .match-board .cardoption[data-col="noun"].wrong::after{
+ font-size:.52rem;padding:2px 3px;letter-spacing:0
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .wasted-overlay,.wasted-overlay .wasted-title{transition:none}
+}
+@media print{.wasted-overlay{display:none!important}}
 </style>
-</head><body>
+</head><body><div id="wasted-overlay" class="wasted-overlay" role="status" aria-live="polite" aria-atomic="true"><span class="wasted-title">WASTED</span><span class="wasted-subtitle">Wrong answer — try again</span></div>
 <header class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">B2 • Crime vocabulary & reading</div><h1>GTA<br><span>CRIME FILES</span></h1><p>Interactive homework inspired by <b>San Andreas</b> and <b>GTA V</b>. Match crimes, build vocabulary families, solve case reports and investigate a cashless society.</p><div class="meta"><span class="pill strong">5 missions</span><span class="pill">44 answers</span><span class="pill">Automatic checking</span><span class="pill">Works offline</span></div></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="skyline"></div><svg viewBox="0 0 500 210" role="presentation"><path d="M0 173 L500 173 L500 210 L0 210 Z" fill="#101626"/><path d="M10 180 130 180 157 150 340 150 382 181 469 184 487 207 15 207Z" fill="#13182d" stroke="#faa46b" stroke-width="5"/><path d="M167 156 260 156 253 176 145 176Z" fill="#80c7e6" opacity=".7"/><path d="M277 156 332 158 365 177 272 177Z" fill="#80c7e6" opacity=".65"/><path d="M69 205a27 27 0 1 0 54 0a27 27 0 1 0-54 0M371 205a27 27 0 1 0 54 0a27 27 0 1 0-54 0" fill="#0a0d17" stroke="#ef9b63" stroke-width="5"/><path d="M20 192 65 193 M434 191 479 193" stroke="#ffe1a1" stroke-width="8" stroke-linecap="round"/><path d="M435 145 L451 28 M451 76q-40-44-82-18M451 72q22-51 59-41M451 59q-10-36-38-45" stroke="#0e1731" stroke-width="9" fill="none" stroke-linecap="round"/></svg></div></div></header>
 <div class="layout"><nav class="sidebar" aria-label="Homework sections"><h3>Case Files / Missions</h3><a href="#people"><span class="num">01</span> Crimes against people</a><a href="#property"><span class="num">02</span> Property crimes</a><a href="#families"><span class="num">03</span> Crime · verb · offender</a><a href="#reports"><span class="num">04</span> Complete the reports</a><a href="#reading"><span class="num">05</span> Cash and Crime</a><a href="#results"><span class="num">★</span> Final score</a><div class="scorebar"><div>YOUR SCORE</div><strong id="global-score">0 / 44</strong><div class="meter"><span id="global-meter"></span></div></div><p class="side-note">Your answers are saved in this browser, even when you close this page. Use “Check” on each mission to see results.</p></nav>
 <main class="content">
@@ -70,9 +115,26 @@ function createFills(){let bank=shuffle([...new Set(DATA.fills.map(a=>a.answer))
 function updateFillStyles(){for(let f of DATA.fills){let el=document.querySelector(`[data-fill-row="${f.id}"]`);if(!el)continue;let value=state.fills[f.id];el.classList.remove('correct','wrong');if(state.checked.fills){el.classList.add(value===f.answer?'correct':'wrong');let hint=el.querySelector('.inline-answer');hint.hidden=value===f.answer;hint.textContent=value===f.answer?'':'Try another word.'}else el.querySelector('.inline-answer').hidden=true}}
 function createQuiz(){get('questions').innerHTML=DATA.questions.map((q,i)=>`<div class="quiz" data-question="${q.id}"><div class="quiz-head"><span class="qnum">${i}</span><span>${esc(q.stem)}…</span></div><div class="choices">${q.options.map((o,j)=>`<label class="choice"><input type="radio" name="${q.id}" value="${j}" ${state.quiz[q.id]===j?'checked':''}><span class="letter">${'ABCD'[j]}</span><span>${esc(o)}</span></label>`).join('')}</div><p class="expl" hidden></p></div>`).join('');get('questions').addEventListener('change',e=>{if(e.target.name?.startsWith('q')){state.quiz[e.target.name]=Number(e.target.value);state.checked.quiz=false;save();updateQuizStyles()}});updateQuizStyles()}
 function updateQuizStyles(){DATA.questions.forEach(q=>{let el=document.querySelector(`[data-question="${q.id}"]`),ans=state.quiz[q.id];el.classList.remove('correct','wrong');let p=el.querySelector('.expl');p.hidden=true;if(state.checked.quiz){let ok=ans===q.answer;el.classList.add(ok?'correct':'wrong');p.hidden=false;p.textContent=ok?'✓ '+q.explanation:'Review the relevant paragraph. '+q.explanation;}})}
-function check(t){state.checked[t]=true;save();if(t==='people'||t==='property')updateMatchingStyles(t);if(t==='triple')updateTripleStyles();if(t==='fills')updateFillStyles();if(t==='quiz')updateQuizStyles()}
+let wastedTimer;
+function showWasted(){
+ const el=get('wasted-overlay');
+ if(!el)return;
+ el.classList.remove('active');
+ void el.offsetWidth;
+ el.classList.add('active');
+ clearTimeout(wastedTimer);
+ wastedTimer=setTimeout(()=>el.classList.remove('active'),1450);
+}
+function check(t,announce=true){
+ state.checked[t]=true;save();
+ if(t==='people'||t==='property')updateMatchingStyles(t);
+ if(t==='triple')updateTripleStyles();
+ if(t==='fills')updateFillStyles();
+ if(t==='quiz')updateQuizStyles();
+ if(announce&&getR(t)<total[t])showWasted();
+}
 function reset(t){state[t]={};state.checked[t]=false;state.selection[t]=null;if(t==='people'||t==='property')updateMatchingStyles(t);if(t==='triple'){updateTripleStyles();get('triple-tip').textContent='Select a crime, then its verb, then the person who commits it.'}if(t==='fills'){document.querySelectorAll('[data-fill]').forEach(e=>e.value='');updateFillStyles()}if(t==='quiz'){document.querySelectorAll('.quiz input').forEach(e=>e.checked=false);updateQuizStyles()}save()}
-function boot(){createMatch('people');createMatch('property');createTriples();createFills();createQuiz();document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.check)));document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>reset(b.dataset.reset)));get('check-all').addEventListener('click',()=>{Object.keys(total).forEach(check);get('results').scrollIntoView({behavior:'smooth',block:'start'})});get('reset-all').addEventListener('click',()=>{if(confirm('Reset all 44 answers and scores?')){Object.keys(total).forEach(reset);localStorage.removeItem(storeKey);updateScore()}});get('print-results').addEventListener('click',()=>window.print());document.querySelectorAll('[data-gloss]').forEach(b=>b.addEventListener('click',()=>{let word=b.dataset.gloss;get('glossary-definition').innerHTML=`<span class="word">${esc(word)}</span>${esc(GLOSS[word]||'Use the context to guess the meaning.')}`;}));let ro;try{ro=new ResizeObserver(()=>{drawLines(get('people-board'),'people');drawLines(get('property-board'),'property');drawLines(get('triple-board'),'triple')});['people-board','property-board','triple-board'].forEach(x=>ro.observe(get(x)))}catch(e){window.addEventListener('resize',()=>{drawLines(get('people-board'),'people');drawLines(get('property-board'),'property');drawLines(get('triple-board'),'triple')})}updateScore();}
+function boot(){createMatch('people');createMatch('property');createTriples();createFills();createQuiz();document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.check)));document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>reset(b.dataset.reset)));get('check-all').addEventListener('click',()=>{Object.keys(total).forEach(t=>check(t,false));if(Object.keys(total).some(t=>getR(t)<total[t]))showWasted();get('results').scrollIntoView({behavior:'smooth',block:'start'})});get('reset-all').addEventListener('click',()=>{if(confirm('Reset all 44 answers and scores?')){Object.keys(total).forEach(reset);localStorage.removeItem(storeKey);updateScore()}});get('print-results').addEventListener('click',()=>window.print());document.querySelectorAll('[data-gloss]').forEach(b=>b.addEventListener('click',()=>{let word=b.dataset.gloss;get('glossary-definition').innerHTML=`<span class="word">${esc(word)}</span>${esc(GLOSS[word]||'Use the context to guess the meaning.')}`;}));let ro;try{ro=new ResizeObserver(()=>{drawLines(get('people-board'),'people');drawLines(get('property-board'),'property');drawLines(get('triple-board'),'triple')});['people-board','property-board','triple-board'].forEach(x=>ro.observe(get(x)))}catch(e){window.addEventListener('resize',()=>{drawLines(get('people-board'),'people');drawLines(get('property-board'),'property');drawLines(get('triple-board'),'triple')})}updateScore();}
 boot();
 })();
 </script></body></html>
