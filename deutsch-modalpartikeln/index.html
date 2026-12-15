@@ -237,7 +237,7 @@ function header(){
  <div class="ctrl">${button(svg('book')+'<span class="wide">Памятка</span>','rules','','aria-label="Памятка по частицам"') }${button(svg('map')+'<span class="wide">Задания</span>','map','','aria-label="Все задания и результаты"')}</div>`
 }
 function navClass(n){return (done(n)?'goodkey':missed(n)?'errkey':'')+(n===id()&&!state.end?' current':'')}
-function top(n){
+function lessonTop(n){
  const mixed=n>=30,idx=mixed?n-29:n+1,total=mixed?25:30;
  let s=`<div class="between topline"><strong>${currentSet?'Повторение':mixed?'Выбор частицы':'Своя реплика'} &nbsp; <span class="muted">${currentSet?pad(setIndex+1)+' / '+currentSet.length:pad(idx)+' / '+total}</span></strong>
  ${button(svg('ok')+`<b>${count(0,55)} из 55</b> <span class="wide">верно</span>`,'result','progresslabel','title="Открыть результаты"')}</div>`;
@@ -253,7 +253,7 @@ function photo(t,n){
  <p lang="de">${escapeText(t.de)}</p><p id="trans" class="tr" ${showRU?'':'hidden'}>${escapeText(t.ru)}</p>
  </figcaption></figure>`
 }
-function prompt(n,t,r){
+function lessonPrompt(n,t,r){
  const writing=n<30;
  let html=`<div><h1>${writing?`Скажи это с <em lang="de">${t.w}</em>`:'Какая частица подходит?'}</h1><p class="instruction">${escapeText(t.inst)}</p></div>`;
  if(writing){
@@ -285,7 +285,7 @@ function feed(t,r,n){
  const extra=ok&&n<30&&norm(r.value)!==norm(t.answers[0])?'<p>Твой вариант принят. Ещё можно сказать так.</p>':'';
  return `<div class="feedback ${ok?'green':key||other?'blue':''}"><h3>${title}</h3>${extra}${line}<p>${escapeText(msg)}</p>${key?'<p><b>Теперь попробуй самостоятельно.</b> За показ образца баллы не начисляются.</p>':''}</div>`
 }
-function bottom(n){
+function lessonBottom(n){
  let start=n<30?Math.floor(n/6)*6:30+Math.floor((n-30)/5)*5;
  let dots=currentSet?`<b>${setIndex+1} / ${currentSet.length}</b>`:Array.from({length:n<30?6:5},(_,j)=>button(n<30?j+1:start+j-29,'goto'+(start+j),navClass(start+j),`aria-label="Задание ${start+j+1-(n<30?0:30)}"`)).join('');
  const ending=currentSet?setIndex===currentSet.length-1:n===54;
@@ -295,7 +295,7 @@ function render(roll=true){
  header();save();
  if(state.end){$('#main').innerHTML=summary();if(roll)window.scrollTo(0,0);return}
  const n=id(),t=list[n],r=rec(n);
- $('#main').innerHTML='<div id="above">'+top(n)+'</div>'+`<section class="shell">${photo(t,n)}<article class="task">${prompt(n,t,r)}</article></section>`+'<div id="below">'+bottom(n)+'</div>';
+ $('#main').innerHTML='<div id="above">'+lessonTop(n)+'</div>'+`<section class="shell">${photo(t,n)}<article class="task">${lessonPrompt(n,t,r)}</article></section>`+'<div id="below">'+lessonBottom(n)+'</div>';
  if(roll)window.scrollTo(0,0);
 }
 
@@ -362,7 +362,7 @@ function updateField(target){
  let n=id(),r=rec(n),old=r.status;
  r.value=target.value;r.status='';target.classList.remove('good');
  if(old){$('#out').hidden=true;$('#out').innerHTML='';$('#controls').innerHTML=actions(r,true);
-  if(old==='ok'){header();$('#above').innerHTML=top(n);$('#below').innerHTML=bottom(n)}
+  if(old==='ok'){header();$('#above').innerHTML=lessonTop(n);$('#below').innerHTML=lessonBottom(n)}
  }
  save()
 }
