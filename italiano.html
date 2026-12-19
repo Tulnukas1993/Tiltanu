@@ -211,6 +211,10 @@ dialog .tools{margin-top:20px;justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #title:focus{outline:none}
+.article .sign{top:31px;right:6px;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.article .sign.red{background:#fff5f6}
+@media(max-width:540px){.article .sign{top:23px;right:3px;padding:1px}.article .type{letter-spacing:0}.article .noun{font-size:clamp(12px,3.6vw,15px)}}
+@media(max-width:360px){.article{grid-template-columns:repeat(2,minmax(0,1fr))}.types .bank{gap:4px;padding-inline:4px}}
 @media(max-width:760px) and (pointer:coarse){[data-token]{touch-action:pan-y}.link{touch-action:pan-y}}
 @media(max-width:540px){.memo p{overflow-wrap:anywhere}.type{font-size:clamp(9px,2.8vw,12px)}.tile .slot{overflow-wrap:normal}.speech{overflow-wrap:break-word}.bank.foods .food{font-size:13px}.foods{padding:9px 6px}.types{border-radius:0}.bin .food{font-size:13px}}
 </style>
@@ -346,7 +350,7 @@ function totals(){
  $('total').textContent=n+' / '+total;
  $('fill').style.width=n*100/total+'%';
  $('count').textContent=m+' / '+size;
- $('count').parentElement.setAttribute('aria-label',m+' risposte inserite su '+size);
+ $('count').parentElement.setAttribute('aria-label',m+(m===1?' risposta inserita su ':' risposte inserite su ')+size);
  $('ring').style.setProperty('--amount',m*100/size+'%');
  $('nav').innerHTML=lessons.map(([title,,keys],i)=>{
  let done=score(i)===keys.length;
@@ -358,7 +362,7 @@ function totals(){
 function feedback(){
  let n=score(page),m=count(),size=current().a.length;
  $('notice').className=n===size?'win':'';
- $('notice').innerHTML=current().checked?(n===size?icon('check')+`Ottimo lavoro! ${size} su ${size}.`:`${n} corrette · ${m-n} da correggere · ${size-m} mancanti <button id="key">Soluzioni</button>`):'';
+ $('notice').innerHTML=current().checked?(n===size?icon('check')+`Ottimo lavoro! ${size} su ${size}.`:`${n} ${n===1?'risposta corretta':'risposte corrette'} · ${m-n} da correggere · ${size-m} ${size-m===1?'mancante':'mancanti'} <button id="key">Soluzioni</button>`):'';
 }
 function render(){
  picked=null;
@@ -412,7 +416,7 @@ function articlePage(){
  const ribbons=[0,4].map(k=>`<div class="bank" data-drop="bank"><strong>${type(k).slice(0,-1)}i</strong>${forms.slice(k,k===0?4:11).map((w,i)=>chip(k+i,w)).join('')}</div>`).join('');
  const cards=articles.map(([noun,solution,img],i)=>{
  let k=forms.indexOf(solution);
- return `<button class="tile" aria-label="${i+1}. ${type(k)}, ${a[i]||''} ${noun}" data-drop="${i}">
+ return `<button class="tile" aria-label="${i+1}. ${type(k)}, ${a[i]||''}${a[i]&&!a[i].endsWith('’')?' ':''}${noun}" data-drop="${i}">
  <span class="type ${k<4?'ind':''}">${type(k)}</span>${pic(img)}${sign(i)}
  <span class="noun"><span class="slot ${a[i]?style(i):'empty'}">${a[i]||icon('plus')}</span>${noun}</span></button>`;
  }).join('');
@@ -596,7 +600,7 @@ function popup(title,html){
 }
 function summary(){
  let n=savedCount();
- popup(n===total?'Complimenti!':'Risultati',`<p>Hai completato correttamente <b>${n} risposte su ${total}</b>.${n===total?' Hai finito tutti gli esercizi!':' Seleziona un esercizio per riprenderlo.'}</p>`+lessons.map(([name,,keys],i)=>`<button class="row" data-page="${i}"><span>${i+1}. ${name}</span><b>${score(i)} / ${keys.length} ${icon('arrow')}</b></button>`).join(''));
+ popup(n===total?'Complimenti!':'Risultati',`<p>Hai risposto correttamente a <b>${n} ${n===1?'domanda':'domande'} su ${total}</b>.${n===total?' Hai finito tutti gli esercizi!':' Seleziona un esercizio per riprenderlo.'}</p>`+lessons.map(([name,,keys],i)=>`<button class="row" data-page="${i}"><span>${i+1}. ${name}</span><b>${score(i)} / ${keys.length} ${icon('arrow')}</b></button>`).join(''));
 }
 function solutions(){
  let answers=indices().filter(i=>current().s[i]!==1).map(i=>{
