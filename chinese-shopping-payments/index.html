@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Shopping & Payments | 买东西与付款</title>
+<style>
+:root{--bg:#12101d;--panel:#211b31;--card:#2b233e;--card2:#32284b;--border:#4b3d64;--muted:#c3b6d9;--text:#f9f6ff;--accent:#b99aff;--accent2:#e5cdfd;--pink:#ffb2cd;--green:#9be7be;--bad:#ffb1b1;--shadow:0 16px 48px #08051040}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 65% 0%,#35234e 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}button:disabled{cursor:default;opacity:.52}a{color:var(--accent2)}.top{max-width:1480px;margin:auto;padding:23px 30px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff16}.brand{display:flex;gap:14px;align-items:center}.mark{background:linear-gradient(135deg,#b784ff,#7255d5);width:50px;height:50px;display:grid;place-items:center;border-radius:15px;font-size:24px;box-shadow:0 4px 25px #9874ff40}.brand h1{margin:0;font-size:clamp(19px,2.5vw,27px);letter-spacing:-.02em}.brand small{color:var(--muted);font-size:13px}.global{display:flex;align-items:center;gap:14px}.progressbox{width:155px}.progressbox small{display:flex;justify-content:space-between;color:var(--muted);margin:0 0 5px;font-size:12px}.track{background:#ffffff15;height:7px;border-radius:10px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#ad8dfb,#dfb8ff);border-radius:10px;transition:width .3s}.shell{max-width:1480px;margin:auto;display:grid;grid-template-columns:272px minmax(0,1fr);padding:22px 30px 36px;gap:24px}.sidebar{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 45px);overflow:auto;border:1px solid #ffffff16;background:#1c1728da;padding:14px;border-radius:19px}.navlabel{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em;padding:2px 8px 10px}.navlist{display:grid;gap:6px}.navbtn{display:flex;text-align:left;align-items:center;gap:10px;border:1px solid transparent;border-radius:12px;padding:10px 11px;background:none;width:100%}.navbtn:hover{background:#ffffff0d}.navbtn.active{background:linear-gradient(120deg,#4e3674,#302447);border-color:#996dd966}.navicon{width:34px;height:34px;border-radius:10px;background:#ffffff12;display:grid;place-items:center;font-size:18px;flex-shrink:0}.navtxt{flex:1;min-width:0;line-height:1.2}.navtxt strong{display:block;font-weight:650;font-size:14px}.navtxt small{font-size:11px;color:var(--muted)}.navcount{font-size:11px;color:var(--muted);white-space:nowrap}.sideline{border-top:1px solid #ffffff14;margin:13px 0}.sidebtn{border:1px solid var(--border);background:#262036;border-radius:11px;padding:11px 12px;width:100%;text-align:left;margin:4px 0;font-size:13px}.sidebtn:hover{background:#45305f}.sidebtn.review{color:var(--pink)}.main{min-width:0}.section-head{display:flex;justify-content:space-between;gap:15px;align-items:end;margin:0 0 15px}.section-head h2{margin:0 0 4px;font-size:clamp(23px,3vw,35px);letter-spacing:-.035em}.section-head p{margin:0;color:var(--muted);font-size:14px}.pill{background:#ffffff12;border:1px solid #ffffff18;color:var(--accent2);font-weight:600;font-size:12px;padding:6px 10px;border-radius:30px;white-space:nowrap}.exercise{border:1px solid #ffffff1c;background:linear-gradient(140deg,#2a213b,#20192d);padding:clamp(17px,3vw,29px);border-radius:24px;box-shadow:var(--shadow);min-height:380px}.questiontop{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-weight:650;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.questiontop .tag{color:var(--accent2)}.prompt{font-size:clamp(21px,3vw,29px);font-weight:700;letter-spacing:-.025em;margin:12px 0 7px;line-height:1.37;overflow-wrap:anywhere}.instruction{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.5}.single{display:grid;grid-template-columns:minmax(155px,0.75fr) minmax(280px,1.25fr);gap:20px;align-items:start}.single.noimage{grid-template-columns:1fr}.visual{min-width:0;border-radius:18px;overflow:hidden;background:#151020;border:1px solid #ffffff18;display:flex;flex-direction:column;align-items:center}.visual .photo{width:100%;max-width:360px;margin:auto}.visual.tall .photo{max-width:195px}.visualfoot{padding:12px 14px;text-align:center;background:#241c34;width:100%}.bigtext{font-size:26px;font-weight:700}.smalltext{color:var(--muted);font-size:13px}.price{color:var(--pink);font-size:23px;font-weight:750}.photo{background-repeat:no-repeat;background-color:#e5ddd5;width:100%;aspect-ratio:1;display:block}.opset{display:grid;gap:10px}.option{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:15px 17px;font-size:18px;font-weight:580;line-height:1.38;background:#3a2d50;border:1px solid #6d598b;border-radius:13px;min-height:54px;transition:background .15s,border .15s}.option:hover{background:#51416b}.option.chosen{border-color:var(--accent);box-shadow:0 0 0 2px #b99aff29;background:#584177}.option.good,.slot.good{border-color:#8be0ad;background:#194738}.option.bad,.slot.bad{border-color:#ef9696;background:#642c3f}.keynum{font-size:13px;color:var(--muted);border-radius:7px;background:#ffffff0c;padding:5px 9px;flex-shrink:0}.actionrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;justify-content:space-between;align-items:center}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{font-size:14px;font-weight:700;line-height:1.3;border-radius:12px;min-height:45px;padding:12px 18px;border:1px solid var(--border);background:#372c4b;color:var(--text)}.btn:hover{background:#4e3b6b}.btn.primary{background:linear-gradient(135deg,#b28df9,#8860d9);color:#180d2b;border-color:#aa86f2;box-shadow:0 5px 18px #9d72dc24}.btn.primary:hover{background:#c4a6ff}.btn.ghost{background:transparent;color:var(--muted)}.btn.slim{min-height:38px;padding:8px 12px}.feedback{border-radius:13px;padding:14px 16px;margin-top:17px;font-size:15px;line-height:1.5;border:1px solid #ffffff26;background:#302642}.feedback.good{border-color:#67ac89;background:#183c30;color:var(--green)}.feedback.bad{border-color:#b76d7b;background:#442338;color:var(--bad)}.feedback b{display:block;margin-bottom:4px}.bank{background:#181320;padding:13px;border-radius:15px;border:1px solid #6c538b;display:flex;flex-wrap:wrap;gap:9px;min-height:66px;margin:13px 0 15px;align-items:center}.tile{background:linear-gradient(#f8ecff,#ded0f1);color:#2d1b45;font-weight:700;box-shadow:0 3px 0 #9573c2;border-radius:9px;border:1px solid #c2a3e9;padding:10px 14px;font-size:17px;line-height:1.25;user-select:none;touch-action:manipulation;cursor:grab}.tile:hover{background:#fff}.tile.active{outline:3px solid #efc7ff;background:#fbdbff}.tile.used{opacity:.3;box-shadow:none}.matchgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.matchcard{display:flex;flex-direction:column;padding:0;background:#171320;border:1px solid #544464;border-radius:13px;overflow:hidden;min-width:0}.matchcard:focus-within{border-color:var(--accent)}.matchcard .photo{border-bottom:1px solid #ffffff16}.slot{margin:7px;min-height:43px;border:1px dashed #9d81c4;background:#332748;color:var(--text);border-radius:8px;padding:7px 4px;font-size:16px;font-weight:700;overflow-wrap:anywhere}.slot:empty::before{content:"Drop / tap";color:var(--muted);font-size:12px;font-weight:500}.slot:hover{border-style:solid;background:#49355e}.slot.filled{background:#ede1ff;color:#291a43;border:1px solid #cab0ee}.builder{min-height:76px;display:flex;flex-wrap:wrap;gap:9px;padding:13px;align-items:center;background:#151020;border:2px dashed #9473c0;border-radius:14px;margin:10px 0 12px}.builder.empty:before{content:"Tap or drag words here";color:var(--muted);font-size:14px}.builder .tile{box-shadow:none}.builder .tile::after{content:" ×";font-size:12px;opacity:.6}.context{background:#171421;border:1px solid #ffffff1b;border-radius:14px;padding:16px 18px;line-height:1.9;margin:10px 0 16px;font-size:18px}.context p{margin:0 0 10px}.context p:last-child{margin-bottom:0}.context small{color:var(--muted)}.answerinput{color:var(--text);background:#161020;border:2px solid #6e5a91;padding:14px 17px;width:100%;max-width:460px;border-radius:12px;font-size:25px}.ordergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.menuitem{border:1px solid #5f4c78;border-radius:12px;overflow:hidden;background:#251d33;text-align:center}.menuitem .photo{max-height:150px;aspect-ratio:1;max-width:150px;margin:auto}.menulabel{padding:7px 4px;font-size:17px;font-weight:700}.menulabel small{display:block;color:var(--muted);font-size:11px;font-weight:400}.qty{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 5px 10px}.qty button{width:34px;height:34px;font-size:20px;background:#483661;border:1px solid #8065a5;border-radius:9px}.qty span{font-weight:750;min-width:18px}.total{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;border-top:1px solid #ffffff20;padding-top:14px;font-size:20px;font-weight:700}.total strong{color:var(--pink)}.dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dashcard{border:1px solid #5d4877;background:#302443;border-radius:16px;padding:17px;min-height:160px;text-align:left;display:flex;flex-direction:column;gap:7px}.dashcard:hover{background:#46345e}.dashcard .icon{font-size:28px}.dashcard h3{font-size:17px;margin:0}.dashcard p{font-size:13px;color:var(--muted);line-height:1.4;margin:0;flex:1}.dashcard small{color:var(--accent2);font-size:12px}.emptymsg{padding:25px;background:#251c35;border-radius:15px;text-align:center}.kbdhelp{font-size:12px;color:var(--muted);padding-top:11px}.navmobile{display:none}.lessontext{font-weight:500}.mini{font-size:13px;color:var(--muted);line-height:1.5}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dropover{outline:3px solid var(--accent2)}
+@media(max-width:980px){.shell{grid-template-columns:220px minmax(0,1fr);padding:16px;gap:14px}.top{padding:16px}.sidebar{padding:10px}.matchgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.top{padding:13px 14px;gap:10px}.brand .mark{width:40px;height:40px;border-radius:12px;font-size:21px}.brand small{font-size:11px}.progressbox{width:100px}.global .btn{display:none}.shell{display:block;padding:12px 10px 24px}.sidebar{position:static;max-height:none;margin-bottom:14px;padding:8px}.navlabel{display:none}.navlist{display:flex;overflow:auto;gap:7px;padding:0 0 3px}.navbtn{width:auto;min-width:134px;border:1px solid #ffffff17;padding:8px}.navcount{display:none}.navicon{width:26px;height:26px;font-size:14px}.navtxt small{display:none}.sidebar .sideline{display:none}.sidebar .secondary{display:flex;gap:6px}.sidebtn{margin:4px 0 0;text-align:center;font-size:12px;padding:8px}.section-head{margin-bottom:10px;align-items:start}.section-head p{font-size:12px}.exercise{border-radius:18px;padding:14px;min-height:0}.single{grid-template-columns:1fr;gap:12px}.visual{max-width:260px;width:100%;margin:auto}.visual.tall{max-width:155px}.visual .photo{max-width:230px}.matchgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.slot{font-size:14px;margin:4px;padding:6px 3px;min-height:38px}.slot:empty::before{font-size:11px}.tile{font-size:15px;padding:8px 10px}.option{font-size:17px;padding:12px}.ordergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.questiontop{font-size:10px}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.dashcard{padding:12px;min-height:145px}.dashcard h3{font-size:15px}.prompt{font-size:22px}.actionrow{gap:8px}.actions{gap:5px}.btn{padding:10px 12px;font-size:13px}.context{font-size:16px}.top .brand{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.asset-clothes{background-image:url("assets/clothes.webp")}
+.asset-fit{background-image:url("assets/fit.webp")}
+.asset-bar{background-image:url("assets/bar.webp")}
+.asset-places{background-image:url("assets/places.webp")}
+.asset-measure{background-image:url("assets/measure.webp")}
+.asset-food{background-image:url("assets/food.webp")}
+.asset-pay{background-image:url("assets/pay.webp")}
+.asset-online{background-image:url("assets/online.webp")}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">买</div><div><h1>买东西与付款</h1><small>Shopping & payments · Chinese A1–A2</small></div></div><div class="global"><div class="progressbox"><small><span>Total progress</span><span id="allCount">0/0</span></small><div class="track"><i id="allBar" style="width:0"></i></div></div><button class="btn slim ghost" id="homeTop">Overview</button></div></header>
+<div class="shell"><aside class="sidebar" aria-label="Lesson modules"><div class="navlabel">PRACTICE MODULES</div><nav class="navlist" id="nav"></nav><div class="sideline"></div><div class="secondary"><button class="sidebtn" id="overview">⌂ Overview</button><button class="sidebtn review" id="review">↻ Review mistakes <span id="reviewCount"></span></button><button class="sidebtn" id="reset">Reset progress</button></div></aside><main class="main" id="main" tabindex="-1"></main></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const rngOrder=(n,seed)=>{let a=Array.from({length:n},(_,i)=>i),v=2166136261;for(let c of seed)v=Math.imul(v^c.charCodeAt(0),16777619);for(let i=n-1;i>0;i--){v=Math.imul(v^v>>>16,2246822507);let j=(v>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sprite=(name,index,cols,rows,alt,ratio=1)=>({name,index,cols,rows,alt,ratio});
+const clothes=[
+["夹克","jiákè","red","红色","件","It's cool outside. You want a jacket.",120],
+["T恤","T xù","white","白色","件","You need a T-shirt for the gym.",100],
+["毛衣","máoyī","green","绿色","件","It's winter. Choose a warm sweater.",280],
+["衬衫","chènshān","blue","蓝色","件","You have a meeting. Choose a shirt.",200],
+["裤子","kùzi","black","黑色","条","You need trousers for work.",1080],
+["裙子","qúnzi","yellow","黄色","条","You're going to a party. Choose a skirt.",2500],
+["牛仔裤","niúzǎikù","blue","蓝色","条","You need jeans for the weekend.",150],
+["短裤","duǎnkù","brown","棕色","条","It's hot. Choose shorts for the beach.",90],
+["运动鞋","yùndòngxié","white","白色","双","You're going running. Choose sneakers.",999],
+["袜子","wàzi","black","黑色","双","You need new socks.",25]
+].map((x,i)=>({word:x[0],pinyin:x[1],colorEn:x[2],color:x[3],mw:x[4],situation:x[5],price:x[6],pic:sprite("clothes",i,5,2,"Clothing item "+(i+1))}));
+const fits=[
+["大衣","贵","guì","expensive","便宜","cheaper","件"],
+["裤子","短","duǎn","short","长","longer","条"],
+["裤子","长","cháng","long","短","shorter","条"],
+["大衣","大","dà","big","小","smaller","件"],
+["衬衫","小","xiǎo","small","大","bigger","件"]
+].map((x,i)=>({item:x[0],adj:x[1],py:x[2],en:x[3],op:x[4],open:x[5],mw:x[6],pic:sprite("fit",i,5,1,"Fitting problem "+(i+1),.6)}))
+const places=[
+["商店","shāngdiàn","shop"],["超市","chāoshì","supermarket"],["便利店","biànlìdiàn","convenience store"],["市场","shìchǎng","market"],["服装店","fúzhuāngdiàn","clothing store"],["书店","shūdiàn","bookshop"],["购物中心","gòuwù zhōngxīn","shopping centre"],["网店","wǎngdiàn","online shop"]
+].map((x,i)=>({word:x[0],py:x[1],en:x[2],pic:sprite("places",i,4,2,"Shopping place "+(i+1))}));
+const online=[
+["去商店","qù shāngdiàn"],["看一看","kàn yi kàn"],["试穿","shìchuān"],["选","xuǎn"],["买东西","mǎi dōngxi"],["在网上买","zài wǎngshang mǎi"],["下单","xiàdān"],["购物车","gòuwùchē"],["快递","kuàidì"],["送货","sònghuò"]
+].map((x,i)=>({word:x[0],py:x[1],pic:sprite("online",i,5,2,"Shopping action "+(i+1))}));
+const foods=[
+["苹果","píngguǒ",3.5],["草莓","cǎoméi",8],["橙子","chéngzi",6.8],["葡萄","pútao",4.5],["荔枝","lìzhī",15],["黄瓜","huánggua",5],["西红柿","xīhóngshì",10.5],["胡萝卜","húluóbo",4],["洋葱","yángcōng",8.6],["蘑菇","mógu",7.3],["西兰花","xīlánhuā",9],["面包 / 牛奶","miànbāo / niúnǎi",null]
+].map((x,i)=>({word:x[0],py:x[1],price:x[2],pic:sprite("food",i,4,3,"Food item "+(i+1))}));
+const menu=[
+["白酒","一小杯","a shot of baijiu",20,"二十块一小杯","小杯"],
+["果汁","一杯","a glass of juice",30,"三十块一杯","杯"],
+["啤酒","一瓶","a bottle of beer",35,"三十五块一瓶","瓶"],
+["薯条","一份","a serving of fries",25,"二十五块一份","份"],
+["水","一杯","a glass of water",5,"五块一杯","杯"],
+["咖啡","一杯","a cup of coffee",18,"十八块一杯","杯"],
+["饺子","一份","a serving of dumplings",28,"二十八块一份","份"],
+["汤","一碗","a bowl of soup",22,"二十二块一碗","碗"]
+].map((x,i)=>({word:x[0],unit:x[1],en:x[2],price:x[3],answer:x[4],mw:x[5],pic:sprite("bar",i,4,2,x[2])}));
+const payments=[
+["付钱","fù qián","Pay"],["现金","xiànjīn","Cash"],["刷卡","shuākǎ","Pay by card"],["银行卡","yínhángkǎ","Bank card"],["信用卡","xìnyòngkǎ","Credit card"],["扫码支付","sǎomǎ zhīfù","Scan to pay"],["二维码","èrwéimǎ","QR code"],["找钱","zhǎo qián","Give change"]
+].map((x,i)=>({word:x[0],py:x[1],en:x[2],pic:sprite("pay",i,4,2,"Payment vocabulary "+(i+1))}));
+const qpick=(prompt,correct,distractors,opts={})=>({type:"pick",prompt,correct,options:[correct,...distractors.filter(x=>x!==correct)].slice(0,4),...opts});
+const qbuild=(prompt,tokens,opts={})=>({type:"build",prompt,tokens,correct:tokens.join(""),...opts});
+const qmatch=(prompt,items,opts={})=>({type:"match",prompt,items:items.map(i=>({answer:i.word,pic:i.pic,hint:i.hint||""})),...opts});
+const qinput=(prompt,correct,opts={})=>({type:"input",prompt,correct:String(correct),...opts});
+const qorder=(prompt,quantities,opts={})=>({type:"order",prompt,quantities,correct:quantities.map((v,i)=>v?menu[i].unit.replace(/^一/,["零","一","两","三","四","五"][v])+menu[i].word:null).filter(Boolean).join("、"),...opts});
+const modules=[];
+const add=(id,icon,name,subtitle,qs)=>{qs.forEach((q,i)=>q.id=id+"-"+i);modules.push({id,icon,name,subtitle,qs})};
+add("clothes","👕","Clothing","Picture match & colours",[
+qmatch("Match all 10 clothing items.",clothes,{instruction:"Drag each Chinese tile onto its picture, or tap a tile and then the picture's slot."}),
+...clothes.map((d,i)=>qpick("What colour is the item?",d.color,["红色","白色","绿色","蓝色","黑色","黄色","棕色"].filter(x=>x!==d.color).slice(i%3,i%3+3),{pic:d.pic,caption:d.word,sub:d.pinyin,explain:d.color+"的"+d.word+" — "+d.colorEn+" "+({夹克:"jacket",T恤:"T-shirt",毛衣:"sweater",衬衫:"shirt",裤子:"trousers",裙子:"skirt",牛仔裤:"jeans",短裤:"shorts",运动鞋:"sneakers",袜子:"socks"}[d.word])}))
+]);
+add("measure","🧩","Measure words","件 / 条 / 双 & sentence building",[
+ ...clothes.map(d=>qpick("Complete the phrase: 一 ___ "+d.word,d.mw,["件","条","双","顶"].filter(x=>x!==d.mw),{pic:d.pic,caption:d.word,explain:"一"+d.mw+d.word+"。"})),
+ ...clothes.map(d=>qbuild(d.situation,["我要买","一",d.mw,d.color,"的",d.word],{pic:d.pic,caption:d.word,sub:d.pinyin,instruction:"Build a complete shopping sentence. Use the visible colour, the correct measure word and 的.",explain:"我要买一"+d.mw+d.color+"的"+d.word+"。"})),
+ ...[["三本书",4,"本"],["一盒巧克力",5,"盒"],["两瓶牛奶",6,"瓶"],["三个苹果",7,"个"],["一顶帽子",3,"顶"]].map(([label,i,mw])=>qpick("Choose the measure word: "+label.replace(mw,"___"),mw,["件","本","盒","瓶","个","顶"].filter(x=>x!==mw).slice(0,3),{pic:sprite("measure",i,4,2,"Shopping quantity"),explain:label}))
+]);
+add("fit","🪞","Fitting & sizes","太……了 · S / M / L",[
+ ...fits.map(d=>qpick("What's the problem? 这"+d.mw+d.item+"太___了。",d.adj,fits.filter(x=>x.adj!==d.adj).map(x=>x.adj).slice(0,3),{pic:d.pic,instruction:"Choose the adjective that matches the picture.",explain:"这"+d.mw+d.item+"太"+d.adj+"了。 — too "+d.en+"."})),
+ ...fits.map(d=>qbuild("Ask the assistant for a "+d.open+" option.",["有",d.op,"一点儿","的","吗"],{pic:d.pic,caption:"太"+d.adj+"了",explain:"有"+d.op+"一点儿的吗？ — Do you have a "+d.open+" one?"})),
+ qpick("You wear size S. What do you say?","我穿小号。",["我穿大号。","我穿中号。","我穿一件。"],{explain:"小号 = S, 中号 = M, 大号 = L."}),
+ qpick("You wear size M. What do you say?","我穿中号。",["我穿小号。","我穿大号。","我穿一双。"]),
+ qpick("You wear size L. What do you say?","我穿大号。",["我穿中号。","我穿小号。","我穿两件。"]),
+ qpick("Ask: May I try it on?","我可以试穿吗？",["这个多少钱？","你穿多大号的？","可以刷卡吗？"]),
+ qpick("The assistant asks: 你穿多大号的？","我穿中号。",["一百二十块。","我在网上买。","我付现金。"]),
+ qpick("The assistant asks: 这件合适吗？ It doesn't fit well.","不太合适。",["我穿大号。","一共三十块。","请扫码。"]),
+ qbuild("Ask for a smaller size.",["有","小","一点儿","的","吗"],{explain:"有小一点儿的吗？"})
+]);
+const prices=[
+[100,"一百","一千","一万","一百零一","T恤"],[120,"一百二十","一千二百","一百零二","两百一十","夹克"],[280,"两百八十","两千八百","二十八","八百二十","毛衣"],[999,"九百九十九","九千九百九十九","九十九","九百零九","运动鞋"],[1000,"一千","一百","一万","一千一百","大衣"],[1080,"一千零八十","一千八百","一万零八十","一百零八","裤子"],[2500,"两千五百","两百五十","两万五千","五千二百","裙子"],[6800,"六千八百","六百八十","八千六百","六万八千","皮鞋"],[10000,"一万","一千","一百","十万","手机"],[10500,"一万零五百","一万五千","一千零五","一万零五十","电脑"],[12800,"一万两千八百","一千两百八十","一万零二百八十","两万八千一百","相机"],[25000,"两万五千","两千五百","两万零五百","五万两千","手表"]];
+add("prices","¥","Prices & numbers","百 · 千 · 万 · 零",[
+ ...prices.map(([n,cn,a,b,c,item])=>qpick("多少钱？",cn+"块",[a+"块",b+"块",c+"块"],{caption:item,price:n,instruction:"Read the price in Chinese.",explain:cn+"块 = ¥"+n.toLocaleString("en-US")})),
+ ...[["一百零五",105],["一千零八十",1080],["一万零八百",10800],["两万五千",25000],["一万零五十",10050],["三千零六",3006]].map(([cn,n])=>qinput("Write the amount in digits: "+cn+"块",n,{instruction:"Enter Arabic numerals. Example: 100",explain:cn+" = "+n.toLocaleString("en-US")})),
+ qpick("Ask: How much is this jacket?","这件夹克多少钱？",["这条夹克多少钱？","你要多少夹克？","我买这件夹克吗？"],{pic:clothes[0].pic}),
+ qpick("Ask: How much is one jin of apples?","苹果多少钱一斤？",["苹果多少个？","你要多少苹果？","一共多少苹果？"],{pic:foods[0].pic}),
+ qpick("Ask for the total bill.","一共多少钱？",["你要多少？","这个怎么卖？","你怎么付款？"])
+]);
+add("bar","🍹","At the bar","Order, quantities & menu prices",[
+ qmatch("Match the eight menu items and quantities.",menu.map(d=>({word:d.unit+d.word,pic:d.pic})),{instruction:"Use 一小杯、一杯、一瓶、一份、一碗. Drag or tap the words."}),
+ ...menu.map(d=>qpick("Choose the correct unit: "+d.en,d.unit+d.word,["一小杯","一杯","一瓶","一份","一碗"].filter(x=>x!==d.unit).slice(0,3).map(x=>x+d.word),{pic:d.pic,caption:d.word,explain:d.unit+d.word+" — "+d.en})),
+ ...menu.map(d=>qpick(d.unit+d.word+"多少钱？",d.answer,["十八块一","三十五块一","五十块一","十二块一"].map(x=>x+d.mw),{pic:d.pic,caption:d.unit+d.word,sub:d.en,price:d.price,explain:d.answer+"。"})),
+ qorder("Order a glass of juice and a serving of fries.",[0,1,0,1,0,0,0,0],{explain:"我要一杯果汁和一份薯条。一共五十五块。"}),
+ qorder("Order two bottles of beer and one serving of dumplings.",[0,0,2,0,0,0,1,0],{explain:"我要两瓶啤酒和一份饺子。一共九十八块。"}),
+ qorder("Order two cups of coffee and one bowl of soup.",[0,0,0,0,0,2,0,1],{explain:"我要两杯咖啡和一碗汤。一共五十八块。"}),
+ qbuild("Ask: How much is one bottle of beer?",["一瓶","啤酒","多少","钱"],{pic:menu[2].pic,explain:"一瓶啤酒多少钱？"}),
+ qbuild("Say: I'd like a glass of juice and a serving of fries.",["我要","一杯","果汁","和","一份","薯条"],{explain:"我要一杯果汁和一份薯条。"}),
+ qpick("Waiter: 您想喝点儿什么？","我要一杯果汁。",["可以刷卡吗？","我是老师。","这件太大了。"])
+]);
+add("places","🛍️","Shopping places","Places, products & online shopping",[
+ qmatch("Where are these places?",places,{instruction:"Match the shop names to their photographs."}),
+ qmatch("Match the shopping actions.",online,{instruction:"Match the words for store and online shopping."}),
+ ...[
+ ["You want to buy a Chinese book.","书店",["超市","服装店","市场"]],
+ ["You want to try on a sweater.","服装店",["书店","便利店","网店"]],
+ ["You want to buy fruit from outdoor stalls.","市场",["书店","服装店","便利店"]],
+ ["You want a bottle of milk from a large grocery store.","超市",["书店","服装店","网店"]],
+ ["You want a snack in a small shop open late.","便利店",["书店","服装店","市场"]],
+ ["You want to order a jacket without leaving home.","网店",["市场","服装店","书店"]]
+ ].map(([p,a,b])=>qpick(p,a,b,{instruction:"Choose the best place.",explain:"我去"+a+"买东西。"})),
+ qbuild("Say: I buy books at a bookshop.",["我","在","书店","买","书"],{pic:places[5].pic}),
+ qbuild("Say: I buy clothes online.",["我","在","网上","买","衣服"],{pic:places[7].pic}),
+ qpick("Ask: Do you have a small black one?", "有黑色的小号吗？",["有白色的大号吗？","我穿大号。","可以扫码吗？"],{pic:online[5].pic}),
+ qpick("Seller: 我们明天发货。 What does it mean?", "We will ship the goods tomorrow.",["You can pay by cash.","The goods are too expensive.","We shipped yesterday."]),
+ qpick("How do you say: place an order?", "下单",["试穿","送货","付款"])
+]);
+add("market","🍎","At the market","Food, weight, bargaining & totals",[
+ qmatch("Match the food photographs.",foods,{instruction:"Drag or tap the names onto the correct pictures."}),
+ ...foods.filter(x=>x.price!==null).slice(0,8).map(d=>{const answers={3.5:"三块五",8:"八块",6.8:"六块八",4.5:"四块五",15:"十五块",5:"五块",10.5:"十块五",4:"四块"};let a=answers[d.price];return qpick(d.word+"多少钱一斤？",a+"一斤",["十块","三块","六块","两块五"].filter(x=>x!==a).slice(0,3).map(x=>x+"一斤"),{pic:d.pic,caption:d.word,price:d.price,sub:"per 斤 (500 g)",explain:a+"一斤。"})}),
+ qpick("How many grams is 一斤?","500 g",["100 g","1 kg","1000 g"]),
+ qpick("Ask the seller to lower the price.","太贵了！便宜一点儿，行吗？",["太长了！有短一点儿的吗？","我要两斤苹果。","可以刷卡吗？"]),
+ qinput("苹果两斤 @ ¥3.50 + 草莓一斤 @ ¥8。一共多少钱？",15,{instruction:"Enter the total in yuan.",explain:"两斤苹果七块，草莓八块，一共十五块。"}),
+ qinput("葡萄两斤 @ ¥4.50 + 橙子一斤 @ ¥6.80。一共多少钱？",15.8,{instruction:"Enter the total in yuan.",explain:"一共十五块八。"}),
+ qbuild("Say: I'd like two jin of apples and one jin of strawberries.",["我要","两斤","苹果","和","一斤","草莓"],{explain:"我要两斤苹果和一斤草莓。"})
+]);
+add("payment","💳","Payment","Cash, card & QR code",[
+ qmatch("Match the payment words.",payments.map((p,i)=>({...p,hint:i===0?"action":i===7?"change":""})),{instruction:"Match the Chinese payment words to the pictures."}),
+ qpick("You have only your phone. How will you pay?", "我扫码付款。",["我付现金。","我刷银行卡。","我找钱。"],{pic:payments[5].pic}),
+ qpick("Ask: Can I pay by card?", "可以刷卡吗？",["可以试穿吗？","可以便宜一点儿吗？","可以送货吗？"],{pic:payments[2].pic}),
+ qpick("Ask to see the QR code.", "请给我看一下二维码。",["请给我一件大衣。","请给我一份薯条。","请给我一张银行卡。"],{pic:payments[6].pic}),
+ qpick("You want to pay in cash.", "我付现金。",["我用手机付款。","我刷卡。","我网上下单。"],{pic:payments[1].pic}),
+ qinput("The total is ¥65. You give ¥100. How much change?",35,{instruction:"Enter the change in yuan.",explain:"找您三十五块。"}),
+ qpick("请扫这个二维码。你可以___付款。", "扫码",["现金","试穿","找钱"]),
+ qpick("我给你一百块，请___我二十块。", "找",["刷","扫","买"]),
+ qpick("你付___还是刷卡？", "现金",["码","货","钱的"]),
+ qbuild("Say: I want to pay with Alipay.",["我想","用","支付宝","付款"],{explain:"我想用支付宝付款。"}),
+ qbuild("Ask: Can I pay with WeChat Pay?",["可以","用","微信支付","吗"],{explain:"可以用微信支付吗？"})
+]);
+const passage="星期六，我和朋友一起去购物中心买生日礼物。那里有很多商店。我买了一盒巧克力和一顶蓝色的帽子。巧克力八十块，帽子九十块，我觉得不太贵。我用手机扫码付款。\n星期天早上，我去家附近的超市买牛奶和面包，然后去水果市场买了两斤苹果和一斤葡萄。我付现金。\n我喜欢在网上买书，因为网上的书有时候更便宜。但是我喜欢在实体店买衣服，因为我可以试穿。";
+add("reading","📖","Reading & dialogue","Weekend shopping & role-play",[
+ ...[
+ ["星期六他和朋友去哪儿？","购物中心",["书店","水果市场","便利店"]],
+ ["他买了什么生日礼物？","一盒巧克力和一顶蓝色的帽子",["一件毛衣和一双鞋","两斤苹果和一斤葡萄","一盒巧克力和一条裤子"]],
+ ["他一共花了多少钱买礼物？","一百七十块",["九十块","八十块","两百块"]],
+ ["他星期六怎么付款？","用手机扫码付款",["付现金","刷卡","没有付款"]],
+ ["星期天他买了什么？","牛奶、面包、苹果和葡萄",["帽子、毛衣、巧克力","果汁、白酒、薯条","草莓、苹果、饺子"]],
+ ["他为什么喜欢在网上买书？","因为网上的书有时候更便宜。",["因为他可以试穿。","因为网店很远。","因为他喜欢付现金。"]]
+ ].map(([p,a,b])=>qpick(p,a,b,{context:passage,instruction:"Read the blog and choose the correct answer."})),
+ qpick("Shop assistant: 请问，你买什么？","我要买一件红色的夹克。",["这件太贵了。","我用现金付款。","一共多少钱？"],{pic:clothes[0].pic}),
+ qpick("Customer: 这件毛衣多少钱？ (¥280)","两百八十块。",["两千八百块。","二十八块。","八百二十块。"],{pic:clothes[2].pic,price:280}),
+ qpick("Customer: 我可以试穿吗？","可以。",["九十块。","一共十五块。","我在网上买。"]),
+ qpick("Customer: 这件太小了。","有大一点儿的。你试试。",["请付现金。","一斤八块。","这是一双鞋。"]),
+ qpick("Shop assistant: 你怎么付款？","我用手机扫码付款。",["我是中国人。","我要两条裤子。","有大一点儿的吗？"])
+]);
+
+const all=modules.flatMap(m=>m.qs);
+const modById=Object.fromEntries(modules.map(m=>[m.id,m]));
+const questions=Object.fromEntries(all.map(q=>[q.id,q]));
+const storageKey="zh-shopping-payments-a1a2-v1";
+let saved={results:{},cursor:{},drafts:{}};try{const x=JSON.parse(localStorage.getItem(storageKey)||"null");if(x&&x.results&&x.cursor&&x.drafts)saved=x}catch(e){}
+let moduleId="home",index=0,reviewIds=[],selection=null,feedback=null;
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(e){}};
+const res=q=>saved.results[q.id]||{};
+const solved=q=>!!res(q).correct;
+const unresolved=()=>all.filter(q=>res(q).wrong&&!solved(q)).map(q=>q.id);
+const doneCount=()=>all.filter(solved).length;
+const currentList=()=>moduleId==="review"?reviewIds.map(id=>questions[id]).filter(Boolean):(modById[moduleId]?.qs||[]);
+const current=()=>currentList()[index];
+const draft=q=>{if(!saved.drafts[q.id]){saved.drafts[q.id]=q.type==="match"?{assign:{}}:q.type==="build"?{tokens:[]}:q.type==="order"?{qty:menu.map(()=>0)}:{value:""}}return saved.drafts[q.id]};
+const photo=p=>p?`<div class="photo asset-${p.name}" role="img" aria-label="${esc(p.alt)}" style="aspect-ratio:${p.ratio};background-size:${p.cols*100}% ${p.rows*100}%;background-position:${p.cols===1?0:(p.index%p.cols)/(p.cols-1)*100}% ${p.rows===1?0:Math.floor(p.index/p.cols)/(p.rows-1)*100}%"></div>`:"";
+const price=n=>Number.isInteger(n)?n.toLocaleString("en-US"):n.toFixed(2);
+const speak=t=>{try{if(!("speechSynthesis"in window))return false;let u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.83;let v=speechSynthesis.getVoices().find(v=>/^zh(-|_)?(CN|Hans)/i.test(v.lang))||speechSynthesis.getVoices().find(v=>v.lang.startsWith("zh"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}};
+const answerText=q=>q.type==="match"?q.items.map((x,i)=>(i+1)+". "+x.answer).join("  |  "):q.correct+(q.type==="build"?"。":"");
+const normalize=v=>String(v).replace(/[\s，,。！？!?、]/g,"").trim();
+function renderNav(){const done=doneCount();$("#allCount").textContent=done+"/"+all.length;$("#allBar").style.width=done/all.length*100+"%";$("#reviewCount").textContent="("+unresolved().length+")";$("#nav").innerHTML=modules.map(m=>`<button class="navbtn ${moduleId===m.id?"active":""}" data-module="${m.id}" ${moduleId===m.id?'aria-current="page"':""}><span class="navicon">${m.icon}</span><span class="navtxt"><strong>${esc(m.name)}</strong><small>${esc(m.subtitle)}</small></span><span class="navcount">${m.qs.filter(solved).length}/${m.qs.length}</span></button>`).join("")}
+function switchTo(id){moduleId=id;feedback=null;selection=null;if(id==="review"){reviewIds=unresolved();index=0}else{index=Math.max(0,Math.min(saved.cursor[id]||0,(modById[id]?.qs.length||1)-1))}render();$("#main").focus({preventScroll:true});if(innerWidth<720)window.scrollTo({top:0,behavior:"smooth"})}
+function nav(delta){let l=currentList();index=Math.max(0,Math.min(l.length-1,index+delta));if(moduleId!=="review"){saved.cursor[moduleId]=index;save()}feedback=null;selection=null;render()}
+function renderHome(){const done=doneCount();$("#main").innerHTML=`<div class="section-head"><div><h2>Shopping practice</h2><p>Build your Chinese shopping conversations one step at a time.</p></div><span class="pill">A1–A2</span></div><div class="exercise" style="min-height:0"><div class="questiontop"><span>${done} OF ${all.length} ACTIVITIES COMPLETED</span><span class="tag">${Math.round(done/all.length*100)}%</span></div><div class="prompt">Choose a topic to start</div><p class="instruction">Picture matching, measure words, sentence builders, role-play and price challenges. All activities work offline.</p><div class="dashboard">${modules.map(m=>`<button class="dashcard" data-module="${m.id}"><span class="icon">${m.icon}</span><h3>${esc(m.name)}</h3><p>${esc(m.subtitle)}</p><div class="track"><i style="width:${m.qs.filter(solved).length/m.qs.length*100}%"></i></div><small>${m.qs.filter(solved).length} / ${m.qs.length} completed</small></button>`).join("")}</div></div>`}
+function renderMatch(q,d){const ord=rngOrder(q.items.length,q.id+"tiles");return `<div class="bank" aria-label="Word bank">${ord.map(i=>{const used=Object.values(d.assign).includes(i);return `<button class="tile ${used?"used":""} ${selection===i?"active":""}" draggable="true" data-tile="${i}" aria-pressed="${selection===i}">${esc(q.items[i].answer)}</button>`}).join("")}</div><div class="matchgrid">${q.items.map((item,i)=>{let a=d.assign[i],status=feedback?.kind==="check"?(a===i?"good":"bad"):"";return `<div class="matchcard">${photo(item.pic)}${item.hint?`<div class="mini" style="text-align:center;padding:4px">${esc(item.hint)}</div>`:""}<button class="slot ${a!==undefined?"filled":""} ${status}" data-slot="${i}" aria-label="Picture ${i+1}: ${a===undefined?"empty":esc(q.items[a].answer)}">${a===undefined?"":esc(q.items[a].answer)}</button></div>`}).join("")}</div><div class="kbdhelp">Tap a word → tap its picture. Tap an assigned word to remove it. You can also drag the tiles.</div>`}
+function renderBuild(q,d){const used=d.tokens;let ord=rngOrder(q.tokens.length,q.id+"tokens");return `<div class="builder ${used.length?"":"empty"}" id="builder" aria-label="Your sentence">${used.map(i=>`<button class="tile" data-remove="${i}">${esc(q.tokens[i])}</button>`).join("")}</div><div class="bank" aria-label="Sentence tiles">${ord.map(i=>`<button class="tile ${used.includes(i)?"used":""}" data-build="${i}" draggable="${!used.includes(i)}" ${used.includes(i)?"disabled":""}>${esc(q.tokens[i])}</button>`).join("")}</div><p class="mini">Tap / drag tiles to assemble the sentence. Tap a placed tile to remove it.</p>`}
+function renderPick(q,d){const opts=rngOrder(q.options.length,q.id+"choices").map(i=>q.options[i]);return `<div class="opset">${opts.map((o,i)=>`<button class="option ${d.value===o?"chosen":""} ${feedback?.kind==="check"&&d.value===o?(o===q.correct?"good":"bad"):""}" data-choice="${esc(o)}" aria-pressed="${d.value===o}"><span class="keynum">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join("")}</div>`}
+function renderInput(q,d){return `<label for="answer" class="mini">Your answer</label><br><input id="answer" class="answerinput" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(d.value)}"><p class="mini">Use a decimal point when necessary (e.g. 15.5).</p>`}
+function renderOrder(q,d){return `<div class="ordergrid">${menu.map((m,i)=>`<div class="menuitem">${photo(m.pic)}<div class="menulabel">${esc(m.unit+m.word)}<small>${esc(m.en)}</small><span class="price" style="font-size:17px">¥${m.price}</span></div><div class="qty"><button data-qty="${i}" data-dir="-1" aria-label="Remove ${esc(m.en)}" ${!d.qty[i]?"disabled":""}>−</button><span>${d.qty[i]}</span><button data-qty="${i}" data-dir="1" aria-label="Add ${esc(m.en)}">+</button></div></div>`).join("")}</div><div class="total"><span>一共多少钱？</span><strong>¥${price(d.qty.reduce((sum,n,i)=>sum+n*menu[i].price,0))}</strong></div>`}
+function render(){renderNav();if(moduleId==="home"){renderHome();return}const l=currentList();if(!l.length){$("#main").innerHTML='<div class="section-head"><div><h2>Review mistakes</h2><p>Practice missed activities again.</p></div></div><div class="emptymsg"><h3>No unresolved mistakes</h3><p>Keep practising the lesson modules!</p><button class="btn primary" data-module="home">Back to overview</button></div>';return}
+const q=l[index],m=modById[moduleId]||{name:"Review mistakes",subtitle:"Repeat previously missed exercises",icon:"↻"};const d=draft(q);const title={match:"Match pictures",pick:"Choose an answer",build:"Build a sentence",input:"Type the amount",order:"Interactive menu"}[q.type];const hasVisual=q.pic||q.caption||q.price!==undefined;let visual=hasVisual?`<div class="visual ${q.pic?.ratio<.9?"tall":""}">${photo(q.pic)}${q.caption||q.sub||q.price!==undefined?`<div class="visualfoot">${q.caption?`<div class="bigtext">${esc(q.caption)}</div>`:""}${q.sub?`<div class="smalltext">${esc(q.sub)}</div>`:""}${q.price!==undefined?`<div class="price">¥${price(q.price)}</div>`:""}</div>`:""}</div>`:"";
+const body=({match:renderMatch,pick:renderPick,build:renderBuild,input:renderInput,order:renderOrder}[q.type])(q,d);
+const instructions=q.instruction||({pick:"Choose the best answer, then check.",build:"Arrange the Chinese word tiles to make the sentence.",input:"Enter the amount.",order:"Select the requested quantities from the menu and check your order.",match:"Match the pictures and Chinese words."}[q.type]);
+const status=feedback?.state||(solved(q)?"good":null);
+const fb=feedback?`<div class="feedback ${feedback.state||""}" role="status"><b>${esc(feedback.title)}</b>${esc(feedback.text)}</div>`:solved(q)?'<div class="feedback good" role="status"><b>✓ Completed</b>You can practise this activity again.</div>':"";
+$("#main").innerHTML=`<div class="section-head"><div><h2>${m.icon} ${esc(m.name)}</h2><p>${esc(m.subtitle)}</p></div><span class="pill">${l.filter(solved).length} / ${l.length} completed</span></div><section class="exercise"><div class="questiontop"><span>${title}</span><span class="tag">Activity ${index+1} of ${l.length}</span></div><div class="prompt">${esc(q.prompt)}</div><p class="instruction">${esc(instructions)}</p>${q.context?`<div class="context" lang="zh-Hans">${q.context.split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""}${["match","order"].includes(q.type)?body:`<div class="single ${hasVisual?"":"noimage"}">${visual}<div>${body}</div></div>`}${fb}<div class="actionrow"><div class="actions"><button class="btn primary" data-action="check">Check answer</button><button class="btn ghost" data-action="show">Show answer</button><button class="btn ghost" data-action="clear">Clear</button>${solved(q)||feedback?.state==="good"?'<button class="btn ghost" data-action="speak">🔊 Listen</button>':""}</div><div class="actions"><button class="btn" data-action="prev" ${index===0?"disabled":""}>← Previous</button><button class="btn" data-action="next" ${index===l.length-1?"disabled":""}>Next →</button></div></div><div class="kbdhelp">Progress is stored on this device when browser storage is available. Use Previous / Next to jump between activities.</div></section>`;
+}
+function setDraft(q,val){saved.drafts[q.id]=val;feedback=null;save();render()}
+function matchAssign(q,i,j){const d=draft(q);Object.keys(d.assign).forEach(k=>{if(d.assign[k]===j)delete d.assign[k]});d.assign[i]=j;selection=null;feedback=null;save();render()}
+function check(){const q=current();if(!q)return;const d=draft(q);let ok=false,complete=true,detail="";
+if(q.type==="pick"){complete=!!d.value;ok=d.value===q.correct;}
+if(q.type==="build"){complete=d.tokens.length===q.tokens.length;ok=d.tokens.map(i=>q.tokens[i]).join("")===q.correct;}
+if(q.type==="match"){complete=Object.keys(d.assign).length===q.items.length;let n=q.items.filter((_,i)=>d.assign[i]===i).length;ok=n===q.items.length;detail=n+" / "+q.items.length+" correct. ";}
+if(q.type==="input"){let v=String(d.value).trim().replace(/,/g,"");complete=!!v;ok=complete&&Number.isFinite(Number(v))&&Math.abs(Number(v)-Number(q.correct))<.0001;}
+if(q.type==="order"){complete=d.qty.some(x=>x>0);ok=d.qty.every((v,i)=>v===q.quantities[i]);}
+if(!complete){feedback={state:"",title:"Not finished yet",text:"Complete the activity before checking."};render();return}
+let r=saved.results[q.id]||{attempts:0,wrong:false,correct:false};r.attempts++;if(ok){r.correct=true;feedback={kind:"check",state:"good",title:"✓ Correct!",text:q.explain||answerText(q)}}else{r.wrong=true;feedback={kind:"check",state:"bad",title:"Try again",text:detail+(q.type==="order"?"Check the items and quantities against the request.":"Review your choices, or use Show answer if you're stuck.")}}saved.results[q.id]=r;save();render()}
+function clearDraft(){const q=current();delete saved.drafts[q.id];feedback=null;selection=null;save();render()}
+function show(){const q=current();if(!q)return;let r=saved.results[q.id]||{attempts:0,wrong:false,correct:false};if(!r.correct)r.wrong=true;saved.results[q.id]=r;feedback={state:"",title:"Answer revealed — try it yourself",text:q.explain||answerText(q)};selection=null;save();render()}
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;const q=current();if(b.dataset.module){switchTo(b.dataset.module);return}if(b.id==="homeTop"||b.id==="overview"){switchTo("home");return}if(b.id==="review"){switchTo("review");return}if(b.id==="reset"){if(confirm("Reset all answers, progress and mistakes?")){saved={results:{},cursor:{},drafts:{}};save();switchTo("home")}return}if(!q)return;let d=draft(q);
+if(b.dataset.tile!==undefined){const i=+b.dataset.tile;selection=selection===i?null:i;render();return}
+if(b.dataset.slot!==undefined){const i=+b.dataset.slot;if(selection!==null){matchAssign(q,i,selection)}else{delete d.assign[i];feedback=null;save();render()}return}
+if(b.dataset.choice!==undefined){d.value=b.dataset.choice;feedback=null;save();render();return}
+if(b.dataset.build!==undefined){const i=+b.dataset.build;if(!d.tokens.includes(i))d.tokens.push(i);feedback=null;save();render();return}
+if(b.dataset.remove!==undefined){d.tokens=d.tokens.filter(i=>i!==+b.dataset.remove);feedback=null;save();render();return}
+if(b.dataset.qty!==undefined){const i=+b.dataset.qty;d.qty[i]=Math.max(0,Math.min(9,d.qty[i]+Number(b.dataset.dir)));feedback=null;save();render();return}
+switch(b.dataset.action){case "check":check();break;case "clear":clearDraft();break;case "show":show();break;case "prev":nav(-1);break;case "next":nav(1);break;case "speak":{let v=q.type==="match"?q.items.map(x=>x.answer).join("，"):q.type==="input"?(q.explain||q.correct):answerText(q);if(!speak(v)){feedback={state:"",title:"Audio unavailable",text:"This browser does not support speech synthesis."};render()}break}}
+});
+document.addEventListener("input",e=>{if(e.target.id==="answer"&&current()){draft(current()).value=e.target.value;feedback=null;save()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="answer"){e.preventDefault();check()}});
+document.addEventListener("dragstart",e=>{const t=e.target.closest("[data-tile],[data-build]");if(!t||!current())return;const key=t.dataset.tile!==undefined?"match":"build",i=key==="match"?t.dataset.tile:t.dataset.build;e.dataTransfer.setData("text/plain",JSON.stringify({id:current().id,key,i:+i}));e.dataTransfer.effectAllowed="move"});
+document.addEventListener("dragover",e=>{const t=e.target.closest("[data-slot],#builder");if(t){e.preventDefault();e.dataTransfer.dropEffect="move";t.classList.add("dropover")}});
+document.addEventListener("dragleave",e=>{e.target.closest("[data-slot],#builder")?.classList.remove("dropover")});
+document.addEventListener("drop",e=>{const t=e.target.closest("[data-slot],#builder");if(!t)return;e.preventDefault();t.classList.remove("dropover");const q=current();if(!q)return;try{const v=JSON.parse(e.dataTransfer.getData("text/plain"));if(v.id!==q.id||!Number.isInteger(v.i))return;if(q.type==="match"&&v.key==="match"&&t.dataset.slot!==undefined&&q.items[v.i])matchAssign(q,+t.dataset.slot,v.i);else if(q.type==="build"&&v.key==="build"&&t.id==="builder"&&q.tokens[v.i]){const d=draft(q);if(!d.tokens.includes(v.i))d.tokens.push(v.i);feedback=null;save();render()}}catch(e){}});
+render();
+</script>
+</body></html>
